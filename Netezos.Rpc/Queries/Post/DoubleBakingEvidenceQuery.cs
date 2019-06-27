@@ -6,8 +6,12 @@ namespace Netezos.Rpc.Queries.Post
 {
     public class DoubleBakingEvidenceQuery : RpcPost
     {
+        internal DoubleBakingEvidenceQuery(RpcQuery baseQuery) : base(baseQuery)
+        {
+        }
+
         /// <summary>
-        /// Forge a double baking evidence operation
+        ///     Forge a double baking evidence operation
         /// </summary>
         /// <param name="branch">Branch</param>
         /// <param name="blockHeader1">First block header</param>
@@ -19,7 +23,7 @@ namespace Netezos.Rpc.Queries.Post
             args.Add("branch", branch);
             args.Add("contents", new List<object>
             {
-                new 
+                new
                 {
                     kind = "double_baking_evidence",
                     bh1 = blockHeader1,
@@ -28,7 +32,5 @@ namespace Netezos.Rpc.Queries.Post
             });
             return await PostAsync(args);
         }
-        
-        internal DoubleBakingEvidenceQuery(RpcQuery baseQuery) : base(baseQuery) {}
     }
 }

@@ -6,8 +6,12 @@ namespace Netezos.Rpc.Queries.Post
 {
     public class SeedNonceRevelationQuery : RpcPost
     {
+        internal SeedNonceRevelationQuery(RpcQuery baseQuery) : base(baseQuery)
+        {
+        }
+
         /// <summary>
-        /// Forge a seed nonce revelation operation
+        ///     Forge a seed nonce revelation operation
         /// </summary>
         /// <param name="branch">Branch</param>
         /// <param name="level">Level</param>
@@ -19,7 +23,7 @@ namespace Netezos.Rpc.Queries.Post
             args.Add("branch", branch);
             args.Add("contents", new List<object>
             {
-                new 
+                new
                 {
                     kind = "seed_nonce_revelation",
                     level,
@@ -28,7 +32,5 @@ namespace Netezos.Rpc.Queries.Post
             });
             return await PostAsync(args);
         }
-        
-        internal SeedNonceRevelationQuery(RpcQuery baseQuery) : base(baseQuery) {}
     }
 }

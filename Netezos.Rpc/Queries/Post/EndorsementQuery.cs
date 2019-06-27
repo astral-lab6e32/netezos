@@ -6,8 +6,12 @@ namespace Netezos.Rpc.Queries.Post
 {
     public class EndorsementQuery : RpcPost
     {
+        internal EndorsementQuery(RpcQuery baseQuery) : base(baseQuery)
+        {
+        }
+
         /// <summary>
-        /// Forge an endorsement operation
+        ///     Forge an endorsement operation
         /// </summary>
         /// <param name="branch">Branch</param>
         /// <param name="level">Block level</param>
@@ -18,7 +22,7 @@ namespace Netezos.Rpc.Queries.Post
             args.Add("branch", branch);
             args.Add("contents", new List<object>
             {
-                new 
+                new
                 {
                     kind = "endorsement",
                     level
@@ -26,7 +30,5 @@ namespace Netezos.Rpc.Queries.Post
             });
             return await PostAsync(args);
         }
-        
-        internal EndorsementQuery(RpcQuery baseQuery) : base(baseQuery) {}
     }
 }

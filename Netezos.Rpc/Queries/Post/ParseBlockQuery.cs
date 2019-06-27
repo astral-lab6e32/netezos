@@ -7,8 +7,12 @@ namespace Netezos.Rpc.Queries.Post
 {
     public class ParseBlockQuery : RpcPost
     {
+        internal ParseBlockQuery(RpcQuery baseQuery, string append) : base(baseQuery, append)
+        {
+        }
+
         /// <summary>
-        /// Forge a protocol data
+        ///     Forge a protocol data
         /// </summary>
         /// <param name="level">Level</param>
         /// <param name="proto">Proto</param>
@@ -21,7 +25,7 @@ namespace Netezos.Rpc.Queries.Post
         /// <param name="protocolData">Protocol data decimal string</param>
         /// <returns></returns>
         public async Task<JToken> PostAsync(int level, int proto, string predecessor, DateTime timestamp, int validationPass,
-            string operationsHash,  List<string> fitness, string context, string protocolData)
+            string operationsHash, List<string> fitness, string context, string protocolData)
         {
             var args = new RpcPostArgs();
             args.Add("level", level);
@@ -35,7 +39,5 @@ namespace Netezos.Rpc.Queries.Post
             args.Add("protocol_data", protocolData);
             return await PostAsync(args);
         }
-        
-        internal ParseBlockQuery(RpcQuery baseQuery, string append) : base(baseQuery, append){}
     }
 }

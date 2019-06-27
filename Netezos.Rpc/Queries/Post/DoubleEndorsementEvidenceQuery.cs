@@ -6,8 +6,12 @@ namespace Netezos.Rpc.Queries.Post
 {
     public class DoubleEndorsementEvidenceQuery : RpcPost
     {
+        internal DoubleEndorsementEvidenceQuery(RpcQuery baseQuery) : base(baseQuery)
+        {
+        }
+
         /// <summary>
-        /// Forge a double endorsement evidence operation
+        ///     Forge a double endorsement evidence operation
         /// </summary>
         /// <param name="branch">Branch</param>
         /// <param name="endorsement1">First inlined endorsement object</param>
@@ -19,7 +23,7 @@ namespace Netezos.Rpc.Queries.Post
             args.Add("branch", branch);
             args.Add("contents", new List<object>
             {
-                new 
+                new
                 {
                     kind = "double_endorsement_evidence",
                     op1 = endorsement1,
@@ -28,7 +32,5 @@ namespace Netezos.Rpc.Queries.Post
             });
             return await PostAsync(args);
         }
-        
-        internal DoubleEndorsementEvidenceQuery(RpcQuery baseQuery) : base(baseQuery) {}
     }
 }
