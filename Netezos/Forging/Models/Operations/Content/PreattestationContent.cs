@@ -2,13 +2,13 @@
 
 namespace Netezos.Forging.Models
 {
-    public class PreattestationContent : OperationContent
+    public class PreattestationContent : ConsensusOperationContent
     {
         [JsonPropertyName("kind")]
         public override string Kind => "preattestation";
 
         [JsonPropertyName("slot")]
-        public int Slot { get; set; }
+        public ushort Slot { get; set; }
 
         [JsonPropertyName("level")]
         public int Level { get; set; }
